@@ -16,14 +16,13 @@ The output is an editable `.excalidraw` file plus PNG and SVG.
 
 One diagram per layout, all from the [agentic delivery catalog](docs/catalog/agentic-delivery/README.md):
 
-| | | |
+| **`grid`** · Systems | **`cycle`** · Processes | **`lanes`** · Processes |
 |---|---|---|
 | [![Component map (grid)](docs/catalog/agentic-delivery/v03-component-map.png)](docs/catalog/agentic-delivery/v03-component-map.png) | [![Inner build loop (cycle)](docs/catalog/agentic-delivery/v02-inner-loop.png)](docs/catalog/agentic-delivery/v02-inner-loop.png) | [![Delivery lifecycle (lanes)](docs/catalog/agentic-delivery/v01-lifecycle.png)](docs/catalog/agentic-delivery/v01-lifecycle.png) |
-| **`grid`** · Systems | **`cycle`** · Processes | **`lanes`** · Processes |
-| [![Surface map (hub)](docs/catalog/agentic-delivery/v04-surfaces.png)](docs/catalog/agentic-delivery/v04-surfaces.png) | [![Defense in depth (stack)](docs/catalog/agentic-delivery/v08-defense.png)](docs/catalog/agentic-delivery/v08-defense.png) | [![Repo files (tree)](docs/catalog/agentic-delivery/v06-repo-files.png)](docs/catalog/agentic-delivery/v06-repo-files.png) |
 | **`hub`** · Maps | **`stack`** · Structure | **`tree`** · Structure |
-| [![Story anatomy (card)](docs/catalog/agentic-delivery/v12-story.png)](docs/catalog/agentic-delivery/v12-story.png) | [![Platform matrix (matrix)](docs/catalog/agentic-delivery/v14-platform-matrix.png)](docs/catalog/agentic-delivery/v14-platform-matrix.png) | [![Autonomy plot (plot)](docs/catalog/agentic-delivery/v07-autonomy.png)](docs/catalog/agentic-delivery/v07-autonomy.png) |
+| [![Surface map (hub)](docs/catalog/agentic-delivery/v04-surfaces.png)](docs/catalog/agentic-delivery/v04-surfaces.png) | [![Defense in depth (stack)](docs/catalog/agentic-delivery/v08-defense.png)](docs/catalog/agentic-delivery/v08-defense.png) | [![Repo files (tree)](docs/catalog/agentic-delivery/v06-repo-files.png)](docs/catalog/agentic-delivery/v06-repo-files.png) |
 | **`card`** · Structure | **`matrix`** · Comparison | **`plot`** · Comparison |
+| [![Story anatomy (card)](docs/catalog/agentic-delivery/v12-story.png)](docs/catalog/agentic-delivery/v12-story.png) | [![Platform matrix (matrix)](docs/catalog/agentic-delivery/v14-platform-matrix.png)](docs/catalog/agentic-delivery/v14-platform-matrix.png) | [![Autonomy plot (plot)](docs/catalog/agentic-delivery/v07-autonomy.png)](docs/catalog/agentic-delivery/v07-autonomy.png) |
 
 ## Install
 
