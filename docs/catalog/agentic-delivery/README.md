@@ -3,7 +3,7 @@
 These are the Tier-1 visuals for explaining agentic software delivery: GitHub Copilot surfaces and customization, multi-agent patterns, and the `agentic-agile-template` with its Databricks and Palantir Foundry variants. Each visual is a toolkit spec (`vNN-*.json`), built into `.excalidraw`, `.png` and `.svg` files that you can edit:
 
 ```bash
-node skills/arch-diagram/engine/cli.mjs build docs/catalog/agentic-delivery/<spec>.json --publish
+node skills/diagram/engine/cli.mjs build docs/catalog/agentic-delivery/<spec>.json --publish
 ```
 
 - **Where the list comes from:** [`docs/superpowers/specs/2026-11-25-agentic-delivery-research.md`](../../superpowers/specs/2026-11-25-agentic-delivery-research.md), sections 6 to 9.

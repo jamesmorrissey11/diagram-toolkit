@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Smoke test: an installed copy of the plugin can run the arch-diagram skill's engine path
+# Smoke test: an installed copy of the plugin can run the diagram skill's engine path
 # (<skill base>/engine/cli.mjs) from the skill's absolute base directory and build one of its reference examples.
 #   scripts/installed-smoke.sh [<plugin root>]   default: the installed diagram-toolkit under ~/.copilot/installed-plugins
 set -euo pipefail
 PLUGIN="${1:-$(ls -d "$HOME"/.copilot/installed-plugins/*/*diagram-toolkit* 2>/dev/null | head -1 || true)}"
 [ -d "$PLUGIN" ] || { echo "installed smoke: no diagram-toolkit plugin found (pass its root as \$1)"; exit 1; }
-BASE="$(cd "$PLUGIN/skills/arch-diagram" && pwd)"
+BASE="$(cd "$PLUGIN/skills/diagram" && pwd)"
 OUT="$(mktemp -d)"
 cd "$OUT"   # run from an unrelated directory, as Copilot would
 cp "$BASE/references/examples/hub-agent-loop.json" "$OUT/diagram.json"

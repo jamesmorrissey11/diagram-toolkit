@@ -57,13 +57,13 @@ describe("render-examples", async () => {
   const { pickExamples, missingOutputs, summaryTable } = await import("../scripts/render-examples.mjs");
   test("builds only skill examples that are not identical to a test fixture", async () => {
     const names = (await pickExamples()).map((e) => e.name);
-    assert.deepEqual(names, ["arch-diagram-hub-agent-loop", "arch-diagram-pipeline-ml", "arch-diagram-tiered-azure-rag"]);
+    assert.deepEqual(names, ["diagram-hub-agent-loop", "diagram-pipeline-ml", "diagram-tiered-azure-rag"]);
   });
   test("--check lists every expected output that is missing", async () => {
     const missing = await missingOutputs(await tmp());
     assert.ok(missing.includes("fixtures/agent-loop.png"));
     assert.ok(missing.includes("fixtures/simple-rag-sketch.lint.json"));
-    assert.ok(missing.includes("examples/arch-diagram-pipeline-ml.excalidraw"));
+    assert.ok(missing.includes("examples/diagram-pipeline-ml.excalidraw"));
   });
   test("summary table shows preset, result, effective text size and warnings", () => {
     const t = summaryTable([

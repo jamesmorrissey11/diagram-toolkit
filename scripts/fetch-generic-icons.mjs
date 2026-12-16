@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "skills/arch-diagram/engine/icons");
+const OUT = path.join(ROOT, "skills/diagram/engine/icons");
 const INK = "#343a40";
 const GENERIC = {
   user: "person, client, customer, human", users: "people, team, clients", globe: "web, internet, browser, website",

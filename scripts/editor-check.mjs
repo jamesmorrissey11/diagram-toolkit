@@ -5,15 +5,15 @@ import http from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { launchChrome } from "../skills/arch-diagram/engine/lib/chrome.mjs";
-import { editState, readMeta } from "../skills/arch-diagram/engine/lib/meta.mjs";
+import { launchChrome } from "../skills/diagram/engine/lib/chrome.mjs";
+import { editState, readMeta } from "../skills/diagram/engine/lib/meta.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, ".cache/editor");
 await mkdir(OUT, { recursive: true });
 await build({ entryPoints: [path.join(ROOT, "scripts/editor-entry.jsx")], bundle: true, format: "iife", outfile: path.join(OUT, "editor.js"),
   define: { "process.env.NODE_ENV": '"production"', "import.meta.env": "{}" }, loader: { ".woff2": "file", ".js": "jsx" }, logLevel: "error", minify: true });
-const assets = path.join(ROOT, "skills/arch-diagram/engine/vendor");
+const assets = path.join(ROOT, "skills/diagram/engine/vendor");
 const server = http.createServer(async (req, res) => {
   const u = req.url.split("?")[0];
   try {

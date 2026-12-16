@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ENGINE = path.join(HERE, "../skills/arch-diagram/engine");
+const ENGINE = path.join(HERE, "../skills/diagram/engine");
 const FIX = path.join(HERE, "fixtures");
 process.env.DIAGRAM_TOOLKIT_HOME = await mkdtemp(path.join(os.tmpdir(), "dt-home-"));
 

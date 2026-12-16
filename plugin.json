@@ -1,11 +1,11 @@
 {
   "name": "diagram-toolkit",
-  "version": "0.4.0",
-  "description": "Professional Excalidraw architecture diagrams from a semantic spec: automatic grid layout, orthogonal routing, three frozen presets (reference, concept, sketch), official icon packs, headless render, lint gates and a vision critic.",
+  "version": "0.5.0",
+  "description": "Editable Excalidraw diagrams for software work from a semantic spec: architectures, pipelines, workflows and swimlanes, loops, hub maps, layer stacks, comparison matrices, two-axis plots, trees and artifact cards. Nine layouts, three frozen presets (reference, concept, sketch), official icon packs, headless render, lint gates and a vision critic.",
   "author": { "name": "James Morrissey", "url": "https://github.com/jamesmorrissey11" },
   "repository": "https://github.com/jamesmorrissey11/diagram-toolkit",
   "license": "MIT",
-  "keywords": ["excalidraw", "architecture", "diagrams", "ai", "ml"],
-  "skills": ["./skills/arch-diagram"],
+  "keywords": ["excalidraw", "diagrams", "architecture", "workflow", "swimlane", "matrix", "visuals", "software", "ai", "ml"],
+  "skills": ["./skills/diagram"],
   "agents": "./agents/"
 }
