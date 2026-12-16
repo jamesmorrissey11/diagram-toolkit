@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const VENDOR = path.join(ROOT, "skills/arch-diagram/engine/vendor");
+const VENDOR = path.join(ROOT, "skills/diagram/engine/vendor");
 const CACHE = path.join(ROOT, ".cache");
 const OD_SHA = "6cf306aed655f167e472d4a61e41d90ca5fd0707";
 const FONTS = ["Liberation", "Nunito", "Excalifont"];

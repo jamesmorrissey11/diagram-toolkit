@@ -45,10 +45,10 @@ jobs:
             || echo "::warning::Chrome warm-up failed; the doctor step below reports why"
 
       - name: Doctor (real launch + test render)
-        run: node skills/arch-diagram/engine/cli.mjs doctor | tee "$DIAGRAM_ARTIFACT_DIR/doctor.txt"
+        run: node skills/diagram/engine/cli.mjs doctor | tee "$DIAGRAM_ARTIFACT_DIR/doctor.txt"
 
       - name: Import the test Azure icon pack
-        run: node skills/arch-diagram/engine/cli.mjs icons import azure test/fixtures/azure-pack
+        run: node skills/diagram/engine/cli.mjs icons import azure test/fixtures/azure-pack
 
       - name: Test
         run: npm test

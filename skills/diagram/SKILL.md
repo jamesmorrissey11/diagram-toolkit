@@ -1,5 +1,5 @@
 ---
-name: arch-diagram
+name: diagram
 description: Generate or refine professional Excalidraw diagrams from a semantic spec - architecture/system/cloud/AI/ML diagrams and concept visuals such as loops, swimlane workflows, surface maps, layer stacks and capability matrices - with automatic layout, official icons, rendering and lint. Use when asked to draw, create, update or polish an architecture/system diagram, a loop/cycle, workflow, concept or capability visual, or an .excalidraw file, or to turn a description of a system or process into a diagram.
 ---
 

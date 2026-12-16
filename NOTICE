@@ -1,7 +1,7 @@
 diagram-toolkit
 Copyright (c) 2026 James Morrissey. Licensed under the MIT License (see LICENSE).
 
-This repository vendors third-party material under skills/arch-diagram/engine/:
+This repository vendors third-party material under skills/diagram/engine/:
 
 - vendor/router.mjs: bundled from Itz-Agasta/OpenDiagram, packages/harness/src/router, at commit
   6cf306aed655f167e472d4a61e41d90ca5fd0707, the last commit licensed under the Apache License 2.0

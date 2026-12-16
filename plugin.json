@@ -6,6 +6,6 @@
   "repository": "https://github.com/jamesmorrissey11/diagram-toolkit",
   "license": "MIT",
   "keywords": ["excalidraw", "architecture", "diagrams", "ai", "ml"],
-  "skills": ["./skills/arch-diagram"],
+  "skills": ["./skills/diagram"],
   "agents": "./agents/"
 }

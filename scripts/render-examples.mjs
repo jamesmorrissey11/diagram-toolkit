@@ -64,8 +64,8 @@ async function main() {
     console.log(missing.length ? `${missing.length} expected artifact(s) missing from ${dir}` : `all expected artifacts present in ${dir}`);
     return missing.length ? 1 : 0;
   }
-  const { openStudio } = await import("../skills/arch-diagram/engine/lib/studio.mjs");
-  const { buildDiagram } = await import("../skills/arch-diagram/engine/lib/build.mjs");
+  const { openStudio } = await import("../skills/diagram/engine/lib/studio.mjs");
+  const { buildDiagram } = await import("../skills/diagram/engine/lib/build.mjs");
   const studio = await openStudio();
   let failed = 0;
   try {

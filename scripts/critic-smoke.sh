@@ -5,7 +5,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mktemp -d)"
-node "$ROOT/skills/arch-diagram/engine/cli.mjs" build "$ROOT/test/critic/defect.json" --out "$OUT/defect" >/dev/null || true
+node "$ROOT/skills/diagram/engine/cli.mjs" build "$ROOT/test/critic/defect.json" --out "$OUT/defect" >/dev/null || true
 REPLY="$(copilot -p "Review this diagram. PNG: $OUT/defect.png  Spec: $ROOT/test/critic/defect.json  Brief: RAG overview for a docs page. displayWidth: 1200. No previous PNG." \
   --agent diagram-toolkit:diagram-critic --allow-all-tools --allow-all-paths 2>&1)"
 echo "$REPLY" | grep -q '"balanced": "fail"' && echo "$REPLY" | grep -q '"obs"' && echo "$REPLY" | grep -q '"e5"' \

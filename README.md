@@ -33,7 +33,7 @@ There is no `npm install`: the runtime has no dependencies, and everything it ne
 **Check the setup:**
 
 ```bash
-node ~/.copilot/installed-plugins/*/*diagram-toolkit*/skills/arch-diagram/engine/cli.mjs doctor
+node ~/.copilot/installed-plugins/*/*diagram-toolkit*/skills/diagram/engine/cli.mjs doctor
 ```
 
 **Official cloud icons (optional).** These are recommended for the reference preset. Download the [Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/), accepting Microsoft's terms, then import them:
@@ -46,7 +46,7 @@ Imported packs live in `~/.diagram-toolkit` (override with `DIAGRAM_TOOLKIT_HOME
 
 ## Use
 
-Ask Copilot for a diagram, for example "Draw the architecture of our RAG service for the docs site." The `arch-diagram` skill runs these steps:
+Ask Copilot for a diagram, for example "Draw the architecture of our RAG service for the docs site." The `diagram` skill runs these steps:
 1. Brief.
 2. Spec, with `icons search` for each icon.
 3. `build`.
@@ -121,7 +121,7 @@ Every build is linted on the emitted scene.
 ## Engine CLI
 
 ```
-node skills/arch-diagram/engine/cli.mjs help
+node skills/diagram/engine/cli.mjs help
 ```
 
 The engine exposes `build`, `render`, `lint`, `spec`, `presets`, `icons search|list|import` and `doctor`. Exit codes:
@@ -143,7 +143,7 @@ npm run build:vendor   # router (OpenDiagram @ 6cf306a, Apache-2.0) + Excalidraw
 npm test               # unit + end-to-end acceptance fixtures + layout snapshots (uses local Chrome)
 npm run check:editor -- <file.excalidraw>...   # open+save in the real Excalidraw 0.18.1 editor; must stay "clean"
 scripts/critic-smoke.sh                         # installed diagram-critic agent must see and report planted defects
-scripts/installed-smoke.sh                      # the installed plugin's arch-diagram skill can reach its engine
+scripts/installed-smoke.sh                      # the installed plugin's diagram skill can reach its engine
 ```
 
 Layout snapshots live in `test/snapshots/`; refresh them only for intended layout changes with `UPDATE_SNAPSHOTS=1 npm test`.
@@ -156,7 +156,7 @@ Every pull request and every push to `main` runs [`.github/workflows/ci.yml`](.g
 1. `cli.mjs doctor`: a real browser launch and test render.
 2. `npm test` with `DIAGRAM_REQUIRE_CHROME=1`, so a missing browser fails the run instead of skipping the end-to-end tests. Goldens and snapshots are compared, never rewritten.
 3. `scripts/validate-plugin.mjs`: `plugin.json` fields, matching `package.json` version, every skill registered with a valid `SKILL.md`, agent front matter, and the shared engine path.
-4. `scripts/installed-smoke.sh`: the arch-diagram skill reaches the engine from the plugin root and builds a reference example.
+4. `scripts/installed-smoke.sh`: the diagram skill reaches the engine from the plugin root and builds a reference example.
 5. `scripts/render-examples.mjs`: builds the skill examples the tests don't (with `--publish`) and writes a lint summary table to the run page.
 
 The `rendered-diagrams` artifact holds every built fixture and example (`.png`, `.svg`, `.excalidraw`, `.lint.json`), plus `mismatch/` with actual and expected JSON when a golden or snapshot differs.
@@ -168,7 +168,7 @@ DIAGRAM_REQUIRE_CHROME=1 npm test
 node scripts/validate-plugin.mjs
 # full run with artifacts; a temporary toolkit home keeps the test icon pack out of ~/.diagram-toolkit
 export DIAGRAM_TOOLKIT_HOME="$(mktemp -d)" DIAGRAM_ARTIFACT_DIR="$(mktemp -d)"
-node skills/arch-diagram/engine/cli.mjs icons import azure test/fixtures/azure-pack
+node skills/diagram/engine/cli.mjs icons import azure test/fixtures/azure-pack
 DIAGRAM_REQUIRE_CHROME=1 npm test && node scripts/render-examples.mjs && node scripts/render-examples.mjs --check
 ```
 

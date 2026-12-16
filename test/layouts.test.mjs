@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ENGINE = path.join(HERE, "../skills/arch-diagram/engine");
+const ENGINE = path.join(HERE, "../skills/diagram/engine");
 const { normalizeSpec, loadPreset, SpecError } = await import(`${ENGINE}/lib/spec.mjs`);
 const { buildGeometry } = await import(`${ENGINE}/lib/geometry.mjs`);
 const { placeGrid } = await import(`${ENGINE}/lib/place.mjs`);
