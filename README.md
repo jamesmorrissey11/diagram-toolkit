@@ -14,11 +14,15 @@ The output is an editable `.excalidraw` file plus PNG and SVG.
 
 **The model:** a **layout** is a shape, a **preset** is a look, and the `diagram` skill is the workflow that drives both. A new kind of diagram is a new layout, not a new skill.
 
-| Reference | Concept | Sketch |
-|---|---|---|
-| ![](docs/gallery/simple-rag-reference.png) | ![](docs/gallery/simple-rag-concept.png) | ![](docs/gallery/simple-rag-sketch.png) |
+One diagram per layout, all from the [agentic delivery catalog](docs/catalog/agentic-delivery/README.md):
 
-![Azure RAG reference architecture](docs/gallery/azure-rag.png)
+| **`grid`** · Systems | **`cycle`** · Processes | **`lanes`** · Processes |
+|---|---|---|
+| [![Component map (grid)](docs/catalog/agentic-delivery/v03-component-map.png)](docs/catalog/agentic-delivery/v03-component-map.png) | [![Inner build loop (cycle)](docs/catalog/agentic-delivery/v02-inner-loop.png)](docs/catalog/agentic-delivery/v02-inner-loop.png) | [![Delivery lifecycle (lanes)](docs/catalog/agentic-delivery/v01-lifecycle.png)](docs/catalog/agentic-delivery/v01-lifecycle.png) |
+| **`hub`** · Maps | **`stack`** · Structure | **`tree`** · Structure |
+| [![Surface map (hub)](docs/catalog/agentic-delivery/v04-surfaces.png)](docs/catalog/agentic-delivery/v04-surfaces.png) | [![Defense in depth (stack)](docs/catalog/agentic-delivery/v08-defense.png)](docs/catalog/agentic-delivery/v08-defense.png) | [![Repo files (tree)](docs/catalog/agentic-delivery/v06-repo-files.png)](docs/catalog/agentic-delivery/v06-repo-files.png) |
+| **`card`** · Structure | **`matrix`** · Comparison | **`plot`** · Comparison |
+| [![Story anatomy (card)](docs/catalog/agentic-delivery/v12-story.png)](docs/catalog/agentic-delivery/v12-story.png) | [![Platform matrix (matrix)](docs/catalog/agentic-delivery/v14-platform-matrix.png)](docs/catalog/agentic-delivery/v14-platform-matrix.png) | [![Autonomy plot (plot)](docs/catalog/agentic-delivery/v07-autonomy.png)](docs/catalog/agentic-delivery/v07-autonomy.png) |
 
 ## Install
 
@@ -71,21 +75,6 @@ To refine, give feedback ("make Cosmos the hero, drop the traces edge"). Copilot
 
 > **Renamed in v0.5.0:** the `arch-diagram` skill is now `diagram`, and its engine moved from `skills/arch-diagram/engine` to `skills/diagram/engine`. Specs and generated files are unchanged; update any prompt or script that names the old skill or path.
 
-## Presets
-
-| Preset | Use for |
-|---|---|
-| `reference` | Formal reference architectures: white cards with official icons, tinted tiers and numbered request steps, in the style of the Azure and Google Architecture Centers. |
-| `concept` | Simple concept or pattern diagrams of 9 nodes or fewer: role-coloured pastel shapes, pills for inputs and outputs, no icons. In the style of Anthropic's "Building effective agents". |
-| `sketch` | An informal whiteboard look: hand-drawn Excalifont, icon-only nodes and pale solid zones. |
-
-Copilot chooses the preset by diagram type. Three things override that, in this order:
-1. Your explicit request.
-2. The preset already stored in the spec.
-3. The default for the diagram type.
-
-The preset is saved into the spec, so a refinement never changes the look.
-
 ## Layouts
 
 A spec's `layout` picks the archetype; the default is `grid`. Each kind of content gets a composer built for its shape. The skill groups them by family; each layout's reference file in [`skills/diagram/references/layouts/`](skills/diagram/references/layouts/) has its fields, composition guidance and a worked example.
@@ -102,29 +91,47 @@ A spec's `layout` picks the archetype; the default is `grid`. Each kind of conte
 | Comparison | `matrix` | Capability or support tables with yes / no / preview / partial glyphs. |
 | Comparison | `plot` | Two-axis positioning (for example, autonomy against approval). |
 
-The [agentic delivery catalog](docs/catalog/agentic-delivery/README.md) has 18 visuals that use every layout, with a shared [glossary](docs/catalog/agentic-delivery/glossary.json) (`@g:id` refs) so terms stay consistent.
+The [agentic delivery catalog](docs/catalog/agentic-delivery/README.md) has 18 visuals that use every layout (the gallery above is drawn from it), with a shared [glossary](docs/catalog/agentic-delivery/glossary.json) (`@g:id` refs) so terms stay consistent.
 
-| Lifecycle (lanes) | Inner loop (cycle) |
-|---|---|
-| ![](docs/catalog/agentic-delivery/v01-lifecycle.png) | ![](docs/catalog/agentic-delivery/v02-inner-loop.png) |
+## Presets
 
-![Agentic delivery component map](docs/catalog/agentic-delivery/v03-component-map.png)
+A preset is the look, independent of the layout: any layout can use any preset. The same RAG diagram in each:
+
+| Reference | Concept | Sketch |
+|---|---|---|
+| ![](docs/gallery/simple-rag-reference.png) | ![](docs/gallery/simple-rag-concept.png) | ![](docs/gallery/simple-rag-sketch.png) |
+
+| Preset | Look | Typical use |
+|---|---|---|
+| `reference` | Formal and icon-led: white cards with official icons, tinted tiers and numbered request steps, in the style of the Azure and Google Architecture Centers. | Reference architectures, deployment and integration maps, pipelines. |
+| `concept` | Clean and icon-free: role-coloured pastel shapes, pills for inputs and outputs, in the style of Anthropic's "Building effective agents". On `grid`, it is capped at 9 nodes. | Concepts, patterns, workflows, loops, maps, stacks, comparisons and cards. |
+| `sketch` | An informal whiteboard look: hand-drawn Excalifont, icon-only nodes and pale solid zones. | Whiteboard sessions, brainstorms, informal notes. |
+
+![Azure RAG reference architecture](docs/gallery/azure-rag.png)
+
+Copilot chooses the preset from the spec's `type` (for example `reference-architecture` → `reference`, `workflow` → `concept`, `whiteboard` → `sketch`). Three things override that, in this order:
+1. Your explicit request.
+2. The preset already stored in the spec.
+3. The default for the diagram type.
+
+The preset is saved into the spec, so a refinement never changes the look.
 
 ## Quality gates
 
 Every build is linted on the emitted scene.
 
 **Hard defects** (any one fails the build):
-- missing or dropped nodes or edges;
-- text overlaps, or text sitting on a node;
+- missing nodes or edges, or any spec text that didn't reach the drawing (labels, subtitles, callouts, cells, lane and axis labels);
+- overlapping nodes or text, or text sitting on a node;
 - edges passing through nodes;
 - detached arrows;
 - colours, fonts or sizes that don't come from the preset;
+- a layout's own intent check failing, for example a gap in a cycle's ring;
 - an unresolved icon in a `--publish` build.
 
-**Readability:** text must render at 11px or more at the `displayWidth` the image will be shown at, and the aspect ratio must stay within the preset's limit.
+**Readability:** text must render at 11px or more at the `displayWidth` the image will be shown at. With 5 or more nodes, the aspect ratio must also stay inside the layout's window (for example 0.8–2.4 for `cycle`); `grid` uses the preset's limit.
 
-**Advisory** (reported, but doesn't fail the build): crossings, detours, labels sitting on lines, the largest empty area, and edge length relative to node size.
+**Advisory** (reported, but doesn't fail the build): crossings, detours, labels sitting on lines, the largest empty area, edge length relative to node size, placeholder icons in drafts, and layout hints such as a backward `lanes` edge not marked `loop` or an empty `matrix` row.
 
 ## Refinement contract
 
@@ -161,6 +168,10 @@ scripts/critic-smoke.sh [<plugin dir>]          # diagram-critic must report pla
 scripts/installed-smoke.sh                      # the installed plugin's diagram skill can reach its engine
 ```
 
+Layout snapshots live in `test/snapshots/`; refresh them only for intended layout changes with `UPDATE_SNAPSHOTS=1 npm test`.
+
+Scene goldens live in `test/goldens/` and cover every deterministic part of each fixture's `.excalidraw` output. Structure, element ids and order, text and wrapping, styles, bindings and the embedded spec must match exactly. Two allowances absorb measured macOS-vs-Linux drift: geometry (`x`, `y`, `width`, `height`, `points`, and the footprint `w`/`h`) may differ by at most 1px, because Chrome's text measurement varies by 1px across platforms and versions. Other floats are compared to 9 decimals. The derived `sceneHash` is ignored. A missing golden fails the run; write goldens only for intended output changes with `UPDATE_GOLDENS=1 npm test`.
+
 ### Add a layout
 
 A new kind of diagram is a new layout, not a new skill. `test/skill-docs.test.mjs` fails until steps 2–5 are done.
@@ -172,17 +183,13 @@ A new kind of diagram is a new layout, not a new skill. `test/skill-docs.test.mj
 
 Add a new skill only for a different workflow (for example, generating specs from a codebase), never for a new shape.
 
-Layout snapshots live in `test/snapshots/`; refresh them only for intended layout changes with `UPDATE_SNAPSHOTS=1 npm test`.
-
-Scene goldens live in `test/goldens/` and cover every deterministic part of each fixture's `.excalidraw` output. Structure, element ids and order, text and wrapping, styles, bindings and the embedded spec must match exactly. Two allowances absorb measured macOS-vs-Linux drift: geometry (`x`, `y`, `width`, `height`, `points`, and the footprint `w`/`h`) may differ by at most 1px, because Chrome's text measurement varies by 1px across platforms and versions. Other floats are compared to 9 decimals. The derived `sceneHash` is ignored. A missing golden fails the run; write goldens only for intended output changes with `UPDATE_GOLDENS=1 npm test`.
-
 ## CI
 
 Every pull request and every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on `ubuntu-latest` with the runner's Google Chrome:
 1. `cli.mjs doctor`: a real browser launch and test render.
 2. `npm test` with `DIAGRAM_REQUIRE_CHROME=1`, so a missing browser fails the run instead of skipping the end-to-end tests. Goldens and snapshots are compared, never rewritten.
 3. `scripts/validate-plugin.mjs`: `plugin.json` fields, matching `package.json` version, every skill registered with a valid `SKILL.md`, agent front matter, and the shared engine path.
-4. `scripts/installed-smoke.sh`: the diagram skill reaches the engine from the plugin root and builds a reference example.
+4. `scripts/installed-smoke.sh`: the diagram skill reaches the engine from the plugin root and builds an example.
 5. `scripts/render-examples.mjs`: builds the skill examples the tests don't (with `--publish`) and writes a lint summary table to the run page.
 
 The `rendered-diagrams` artifact holds every built fixture and example (`.png`, `.svg`, `.excalidraw`, `.lint.json`), plus `mismatch/` with actual and expected JSON when a golden or snapshot differs.
